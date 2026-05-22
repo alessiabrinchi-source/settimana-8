@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Payoff Opzioni</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+            font-size: 15px;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 850px;
+            height: 420px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        #lista {
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Payoff globale di un portafoglio di opzioni</h2>
+
+<select id="tipo">
+    <option value="longCall">Long Call</option>
+    <option value="shortCall">Short Call</option>
+    <option value="longPut">Long Put</option>
+    <option value="shortPut">Short Put</option>
+</select>
+
+<input type="number" id="strike" placeholder="Strike K" value="100">
+<input type="number" id="quantita" placeholder="Quantità" value="1">
+
+<br>
+
+<button onclick="aggiungiOpzione()">Aggiungi opzione</button>
+<button onclick="disegnaPayoff()">Disegna payoff</button>
+<button onclick="resetTutto()">Reset</button>
+
+<div id="lista"></div>
+
+<canvas id="grafico"></canvas>
+
+<script src="options.js"></script>
+
+</body>
+</html>
